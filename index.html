@@ -3,10 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anas Abi Hamzah — Data Analyst Portfolio</title>
+  <title>Anas Abi Hamzah — Portofolio Data Analyst & Bisnis Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --primary: #2563eb;
+      --primary-light: #eff6ff;
+      --accent: #7047eb;
       --dark: #0f172a;
       --muted: #475569;
       --bg: #f8fafc;
@@ -15,58 +20,152 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--dark);
-      line-height: 1.6;
+      line-height: 1.65;
     }
-    header {
-      background: linear-gradient(135deg, #0f172a, #1e3a8a);
-      color: #fff;
-      padding: 64px 20px;
-      text-align: center;
+    h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    /* Navbar */
+    nav {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
-    header h1 { font-size: 2.2rem; margin-bottom: 8px; }
-    header p { color: #cbd5e1; max-width: 640px; margin: 0 auto 20px; }
-    .badge {
+    .nav-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 800; font-size: 1.05rem; color: var(--dark); text-decoration: none; }
+    .nav-links { display: flex; gap: 20px; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--primary); }
+
+    /* Hero */
+    .hero {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 56px 20px 40px;
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      flex-wrap: wrap;
+    }
+    .hero-photo {
+      width: 165px;
+      height: 165px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top;
+      border: 4px solid #ffffff;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.15);
+      flex-shrink: 0;
+    }
+    .hero-text { flex: 1; min-width: 260px; }
+    .eyebrow {
       display: inline-block;
-      background: rgba(255,255,255,0.12);
-      padding: 6px 14px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 12px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      margin: 4px;
+      margin-bottom: 10px;
     }
-    .container { max-width: 960px; margin: 0 auto; padding: 40px 20px; }
-    h2 {
-      font-size: 1.4rem;
-      margin-bottom: 16px;
-      border-left: 4px solid var(--primary);
-      padding-left: 12px;
+    .hero-text h1 { font-size: 2.2rem; line-height: 1.2; margin-bottom: 8px; }
+    .hero-text p { color: var(--muted); margin-bottom: 16px; max-width: 600px; }
+    .skills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-tag {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--dark);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
     }
+
+    /* Main Container */
+    .container { max-width: 1000px; margin: 0 auto; padding: 12px 20px 60px; }
+    .section-title {
+      font-size: 1.35rem;
+      margin: 28px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title::before {
+      content: "";
+      width: 5px;
+      height: 22px;
+      background: var(--primary);
+      border-radius: 4px;
+    }
+
+    /* Cards */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
+      border-radius: 16px;
+      padding: 28px;
       margin-bottom: 24px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
     }
-    .grid {
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .project-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .project-badge.ai {
+      background: #f3e8ff;
+      color: var(--accent);
+    }
+    .project-title { font-size: 1.25rem; margin-bottom: 4px; }
+    .project-meta { font-size: 0.88rem; color: var(--muted); }
+
+    .metrics {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin: 16px 0;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
     }
-    .stat {
-      background: #eff6ff;
+    .metric-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 16px;
-      text-align: center;
+      padding: 14px;
     }
-    .stat strong { display: block; font-size: 1.3rem; color: var(--primary); }
-    .stat span { font-size: 0.85rem; color: var(--muted); }
+    .metric-box strong { display: block; font-size: 1.15rem; color: var(--primary); }
+    .metric-box.ai strong { color: var(--accent); }
+    .metric-box span { font-size: 0.82rem; color: var(--muted); }
+
     ul { padding-left: 20px; margin: 12px 0; color: var(--muted); }
-    li { margin-bottom: 6px; }
+    li { margin-bottom: 6px; font-size: 0.94rem; }
+
     .btn-group { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; }
     .btn {
       display: inline-block;
@@ -74,80 +173,164 @@
       padding: 10px 18px;
       border-radius: 8px;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+      transition: opacity 0.2s;
     }
+    .btn:hover { opacity: 0.9; }
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-outline { border: 1px solid var(--primary); color: var(--primary); }
+    .btn-ai { background: var(--accent); color: #fff; }
+    .btn-outline { border: 1px solid var(--border); color: var(--dark); background: #fff; }
+
+    /* Footer */
     footer {
       text-align: center;
-      padding: 24px;
+      padding: 28px 20px;
       color: var(--muted);
       font-size: 0.85rem;
       border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    @media (max-width: 640px) {
+      .hero { flex-direction: column; text-align: center; padding-top: 36px; }
+      .skills { justify-content: center; }
+      .hero-text h1 { font-size: 1.8rem; }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1>Anas Abi Hamzah</h1>
-    <p>Mahasiswa Bisnis Digital (NIM: 2323107002) — Universitas Cendekia Abditama | Aspiring Data Analyst</p>
-    <div>
-      <span class="badge">Python (Pandas & Seaborn)</span>
-      <span class="badge">Google Colab</span>
-      <span class="badge">Data Cleaning & EDA</span>
-      <span class="badge">Looker Studio</span>
-      <span class="badge">SQL</span>
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="brand">Anas Abi Hamzah</a>
+      <div class="nav-links">
+        <a href="#tentang">Tentang</a>
+        <a href="#proyek">Proyek</a>
+        <a href="#kontak">Kontak</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <!-- Pastikan nama file foto di GitHub sama dengan "foto-anas.jpg" -->
+    <img src="foto-anas.jpg" alt="Foto Profil Anas Abi Hamzah" class="hero-photo" />
+    <div class="hero-text">
+      <span class="eyebrow">NIM: 2323107002 • S1 Bisnis Digital — Universitas Cendekia Abditama</span>
+      <h1>Anas Abi Hamzah</h1>
+      <p>
+        Mahasiswa Bisnis Digital yang fokus mengolah data mentah menjadi insight bisnis strategis serta membangun solusi aplikasi web berbasis AI untuk kebutuhan bisnis modern.
+      </p>
+      <div class="skills">
+        <span class="skill-tag">Python (Pandas & Seaborn)</span>
+        <span class="skill-tag">Google Colab</span>
+        <span class="skill-tag">Data Cleaning & EDA</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">Looker Studio</span>
+        <span class="skill-tag">AI Web App</span>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="card">
-      <h2>Tentang Saya</h2>
+    <section id="tentang" class="card">
+      <h2 class="section-title" style="margin-top: 0;">Tentang Saya</h2>
       <p style="color: var(--muted);">
-        Saya tertarik mengolah data mentah menjadi insight bisnis yang dapat ditindaklanjuti. Portofolio ini mendokumentasikan proses pembersihan data, eksplorasi visual, hingga perumusan rekomendasi strategis berbasis data.
+        Saya menggabungkan pemahaman bisnis digital dengan keterampilan analisis data dan pengembangan produk digital. Portofolio ini merangkum proyek analisis data eksploratif hingga pengembangan aplikasi web berbasis AI yang dirancang untuk membantu pengambilan keputusan bisnis.
       </p>
     </section>
 
-    <section class="card">
-      <h2>Proyek Unggulan: Analisis Penjualan Retail (Superstore)</h2>
-      <p style="color: var(--muted); margin-bottom: 12px;">
-        <strong>Proyek A — Cleaning & Exploratory Data Analysis (EDA)</strong> menggunakan Python di Google Colab pada dataset publik Superstore (Kaggle, CC0).
-      </p>
+    <h2 id="proyek" class="section-title">Proyek Unggulan</h2>
 
-      <div class="grid">
-        <div class="stat">
+    <!-- PROYEK 1: DATA ANALYST (PROYEK A) -->
+    <article class="card">
+      <div class="project-header">
+        <div>
+          <h3 class="project-title">1. Analisis Penjualan Retail (Superstore Dataset)</h3>
+          <p class="project-meta">Proyek A — Data Cleaning & Exploratory Data Analysis (Python, Google Colab)</p>
+        </div>
+        <span class="project-badge">Data Analytics</span>
+      </div>
+
+      <div class="metrics">
+        <div class="metric-box">
           <strong>9.994 Baris</strong>
-          <span>Dataset Transaksi Retail</span>
+          <span>Dataset Transaksi (Kaggle CC0)</span>
         </div>
-        <div class="stat">
+        <div class="metric-box">
           <strong>5 Visualisasi</strong>
-          <span>Tren, Kategori, Diskon & Region</span>
+          <span>Tren, Kategori, Diskon & Wilayah</span>
         </div>
-        <div class="stat">
+        <div class="metric-box">
           <strong>&gt; 20% Diskon</strong>
           <span>Batas Kritis Penyebab Kerugian</span>
         </div>
       </div>
 
-      <h3 style="font-size: 1rem; margin-top: 16px;">Temuan & Rekomendasi Utama:</h3>
       <ul>
-        <li><strong>Pertumbuhan Stabil:</strong> Penjualan dan profit tumbuh konsisten dari 2014 hingga 2017.</li>
-        <li><strong>Kebocoran Margin Furniture:</strong> Sub-kategori <em>Tables</em> dan <em>Bookcases</em> mencatat profit negatif meskipun volume penjualan tinggi.</li>
-        <li><strong>Evaluasi Kebijakan Diskon:</strong> Transaksi dengan diskon di atas 20% mayoritas merugi; perlu pembatasan diskon maksimal 20% tanpa persetujuan manajer.</li>
-        <li><strong>Ekspansi Regional:</strong> Wilayah <em>West</em> dan <em>East</em> mendominasi, sementara wilayah <em>South</em> berpotensi digarap dengan produk margin tinggi (<em>Copiers, Phones, Accessories</em>).</li>
+        <li><strong>Data Cleaning & Feature Engineering:</strong> Menghapus duplikat, konversi format tanggal (<code>datetime</code>), serta membuat metrik baru <em>Profit Margin (%)</em> dan <em>Shipping Days</em>.</li>
+        <li><strong>Temuan Utama:</strong> Kategori <em>Furniture</em> (khususnya <em>Tables</em> & <em>Bookcases</em>) mengalami kebocoran margin akibat pemberian diskon di atas 20%.</li>
+        <li><strong>Rekomendasi Bisnis:</strong> Membatasi diskon maksimal 20% tanpa persetujuan manajer dan mendorong promosi produk margin tinggi (<em>Copiers, Phones, Accessories</em>) di wilayah <em>South</em>.</li>
       </ul>
 
       <div class="btn-group">
-        <!-- Ganti tanda # dengan link repositori GitHub Anda -->
-        <a href="https://github.com/Portofolio_data_analysis_Anasabi_hamzah" target="_blank" class="btn btn-primary">Lihat Repo & Kode di GitHub</a>
-        <a href="mailto:anasabihamzah24@gmail.com" class="btn btn-outline">Hubungi via Email</a>
+        <!-- Ganti dengan link repo GitHub Anda -->
+        <a href="https://github.com/USERNAME_ANDA/NAMA_REPO_ANDA" target="_blank" class="btn btn-primary">Lihat Kode & README di GitHub</a>
+      </div>
+    </article>
+
+    <!-- PROYEK 2: WEB APP BISDIG AI -->
+    <article class="card">
+      <div class="project-header">
+        <div>
+          <h3 class="project-title">2. Web App BISDIG AI — Smart Business Assistant</h3>
+          <p class="project-meta">Pengembangan Aplikasi Web AI untuk Bisnis Digital & UMKM</p>
+        </div>
+        <span class="project-badge ai">AI Web App</span>
+      </div>
+
+      <div class="metrics">
+        <div class="metric-box ai">
+          <strong>9-Block BMC</strong>
+          <span>Perancangan Model Bisnis Otomatis</span>
+        </div>
+        <div class="metric-box ai">
+          <strong>AI Assistant</strong>
+          <span>Konsultasi Strategi Bisnis Interaktif</span>
+        </div>
+        <div class="metric-box ai">
+          <strong>Kalkulator Finansial</strong>
+          <span>Simulasi Proyeksi & Kesiapan Bisnis</span>
+        </div>
+      </div>
+
+      <ul>
+        <li><strong>Konsep Produk:</strong> Aplikasi web SaaS untuk membantu mahasiswa bisnis dan pelaku UMKM menyusun perencanaan bisnis secara terstruktur.</li>
+        <li><strong>Fitur Utama:</strong> <em>Project Readiness Meter</em>, generator <em>Business Model Canvas (BMC)</em> 9 blok, kalkulator finansial, serta asisten chat AI interaktif.</li>
+        <li><strong>Peran Saya:</strong> Merancang PRD, menyusun arsitektur UI/UX, serta mengimplementasikan antarmuka aplikasi web yang responsif.</li>
+      </ul>
+
+      <div class="btn-group">
+        <!-- Opsional: ganti dengan link demo/repo BISDIG AI jika ada -->
+        <a href="#kontak" class="btn btn-ai">Diskusi Tentang Proyek Ini</a>
+      </div>
+    </article>
+
+    <!-- KONTAK -->
+    <section id="kontak" class="card" style="text-align: center;">
+      <h2 style="font-size: 1.3rem; margin-bottom: 8px;">Mari Terhubung</h2>
+      <p style="color: var(--muted); margin-bottom: 18px;">
+        Terbuka untuk diskusi proyek Data Analytics, Bisnis Digital, maupun kolaborasi pengembangan web.
+      </p>
+      <div class="btn-group" style="justify-content: center;">
+        <a href="https://github.com/Portofolio_data_analysis_Anasabi_hamzah" target="_blank" class="btn btn-primary">GitHub</a>
+        <a href="mailto:anasabihamzah24@gmail.com" class="btn btn-outline">Email Saya</a>
+        <a href="https://linkedin.com/in/anasabi_hamzah" target="_blank" class="btn btn-outline">LinkedIn</a>
       </div>
     </section>
   </main>
 
   <footer>
-    &copy; 2027 Anas Abi Hamzah — Portofolio Data Analyst
+    &copy; 2027 Anas Abi Hamzah (NIM: 2323107002) — Portofolio Data Analyst & Bisnis Digital
   </footer>
 
 </body>
