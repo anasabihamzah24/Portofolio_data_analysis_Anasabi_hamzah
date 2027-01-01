@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anas Abi Hamzah — Data Analyst Portfolio</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --dark: #0f172a;
+      --muted: #475569;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #fff;
+      padding: 64px 20px;
+      text-align: center;
+    }
+    header h1 { font-size: 2.2rem; margin-bottom: 8px; }
+    header p { color: #cbd5e1; max-width: 640px; margin: 0 auto 20px; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin: 4px;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 40px 20px; }
+    h2 {
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+      border-left: 4px solid var(--primary);
+      padding-left: 12px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+    .stat {
+      background: #eff6ff;
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+    .stat strong { display: block; font-size: 1.3rem; color: var(--primary); }
+    .stat span { font-size: 0.85rem; color: var(--muted); }
+    ul { padding-left: 20px; margin: 12px 0; color: var(--muted); }
+    li { margin-bottom: 6px; }
+    .btn-group { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { border: 1px solid var(--primary); color: var(--primary); }
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Anas Abi Hamzah</h1>
+    <p>Mahasiswa Bisnis Digital (NIM: 2323107002) — Universitas Cendekia Abditama | Aspiring Data Analyst</p>
+    <div>
+      <span class="badge">Python (Pandas & Seaborn)</span>
+      <span class="badge">Google Colab</span>
+      <span class="badge">Data Cleaning & EDA</span>
+      <span class="badge">Looker Studio</span>
+      <span class="badge">SQL</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Tentang Saya</h2>
+      <p style="color: var(--muted);">
+        Saya tertarik mengolah data mentah menjadi insight bisnis yang dapat ditindaklanjuti. Portofolio ini mendokumentasikan proses pembersihan data, eksplorasi visual, hingga perumusan rekomendasi strategis berbasis data.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Proyek Unggulan: Analisis Penjualan Retail (Superstore)</h2>
+      <p style="color: var(--muted); margin-bottom: 12px;">
+        <strong>Proyek A — Cleaning & Exploratory Data Analysis (EDA)</strong> menggunakan Python di Google Colab pada dataset publik Superstore (Kaggle, CC0).
+      </p>
+
+      <div class="grid">
+        <div class="stat">
+          <strong>9.994 Baris</strong>
+          <span>Dataset Transaksi Retail</span>
+        </div>
+        <div class="stat">
+          <strong>5 Visualisasi</strong>
+          <span>Tren, Kategori, Diskon & Region</span>
+        </div>
+        <div class="stat">
+          <strong>&gt; 20% Diskon</strong>
+          <span>Batas Kritis Penyebab Kerugian</span>
+        </div>
+      </div>
+
+      <h3 style="font-size: 1rem; margin-top: 16px;">Temuan & Rekomendasi Utama:</h3>
+      <ul>
+        <li><strong>Pertumbuhan Stabil:</strong> Penjualan dan profit tumbuh konsisten dari 2014 hingga 2017.</li>
+        <li><strong>Kebocoran Margin Furniture:</strong> Sub-kategori <em>Tables</em> dan <em>Bookcases</em> mencatat profit negatif meskipun volume penjualan tinggi.</li>
+        <li><strong>Evaluasi Kebijakan Diskon:</strong> Transaksi dengan diskon di atas 20% mayoritas merugi; perlu pembatasan diskon maksimal 20% tanpa persetujuan manajer.</li>
+        <li><strong>Ekspansi Regional:</strong> Wilayah <em>West</em> dan <em>East</em> mendominasi, sementara wilayah <em>South</em> berpotensi digarap dengan produk margin tinggi (<em>Copiers, Phones, Accessories</em>).</li>
+      </ul>
+
+      <div class="btn-group">
+        <!-- Ganti tanda # dengan link repositori GitHub Anda -->
+        <a href="https://github.com/Portofolio_data_analysis_Anasabi_hamzah" target="_blank" class="btn btn-primary">Lihat Repo & Kode di GitHub</a>
+        <a href="mailto:anasabihamzah24@gmail.com" class="btn btn-outline">Hubungi via Email</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2027 Anas Abi Hamzah — Portofolio Data Analyst
+  </footer>
+
+</body>
+</html>
